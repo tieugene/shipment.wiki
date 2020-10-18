@@ -4,8 +4,8 @@
 File as is
 
 &numero; | Field | Type | Constraints | Desc
----|---|---
-1 | id | ID | Uniq| subj
+--- | --- | --- | --- | ---
+1 | id | ID | Uniq | subj
 2 | cdate | datetime | NotNull | Created
 3 | itime | datetime | NotNull | Imported
 4 | name | str | NotNull | Original filename
@@ -17,28 +17,38 @@ File as is
 File hierarchy
 
 &numero; | Field | Type | Desc
----|---|---
+--- | --- | --- | ---
 1 | id | ID | Uniq | subj
 2 | parent | IDREF | Null | subj
 3 | name | str | NotNull | subj
+
+## DocType
+&numero; | Field | Type | Desc
+--- | --- | --- | ---
+1 | id | ID | subj
+2 | name | str | subj
 
 ## Document
 File as document
 
 &numero; | Field | Type | Desc
----|---|---
+--- | --- | --- | ---
 1 | id | ID | subj
 2 | date | date | date of doc
-3 | 
+3 | type | IDREF:DocType | 
+4 | owner | IDREF:Owner
+5 | partner | IDREF:Org
+
+## Owner
+
+&numero; | Field | Type | Desc
+--- | --- | --- | ---
+1 | id | ID | subj
+2 | name | str | subj
 
 ## Org
 
 &numero; | Field | Type | Desc
----|---|---
+--- | --- | --- | ---
 1 | id | ID | subj
-
-## Partner
-
-&numero; | Field | Type | Desc
----|---|---
-1 | id | ID | subj
+2 | name | str | subj
